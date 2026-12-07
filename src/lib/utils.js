@@ -19,3 +19,8 @@ export function normalize(str) {
     .toLowerCase()
     .trim()
 }
+
+// Assemble des classes en ignorant les valeurs falsy (petit helper maison).
+export function cn(...classes) {
+  return classes.filter(Boolean).join(' ')
+}
