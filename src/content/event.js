@@ -21,7 +21,10 @@ export const event = {
     name: 'Domaine de la Roseraie',
     address: 'Adresse à compléter',
     city: 'Ville à compléter',
+    // Requête utilisée pour la carte et les liens d'itinéraire.
+    mapQuery: 'Domaine de la Roseraie',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Domaine+de+la+Roseraie',
+    wazeUrl: 'https://waze.com/ul?q=Domaine%20de%20la%20Roseraie&navigate=yes',
   },
   events: [
     {

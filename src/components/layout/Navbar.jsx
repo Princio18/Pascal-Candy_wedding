@@ -1,25 +1,28 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { event } from '../../content/event.js'
 import { cn } from '../../lib/utils.js'
 import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
-
-const navLinks = [
-  { to: '/', label: 'Les mariés' },
-  { to: '/notre-histoire', label: 'Notre histoire' },
-  { to: '/programme', label: 'Programme' },
-  { to: '/programme#lieu', label: 'Le lieu' },
-  { to: '/infos', label: 'Infos' },
-  { to: '/galerie', label: 'Galerie' },
-]
+import LanguageSwitcher from '../ui/LanguageSwitcher.jsx'
 
 // "Les mariés" ramène à l'accueil (hero du couple). "Le lieu" pointe vers l'ancre
 // de la page Programme. Le bouton "Confirmer" mène au RSVP.
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const { t } = useTranslation()
   const locationKey = `${location.pathname}${location.hash}`
+
+  const navLinks = [
+    { to: '/', label: t('nav.home') },
+    { to: '/notre-histoire', label: t('nav.story') },
+    { to: '/programme', label: t('nav.program') },
+    { to: '/programme#lieu', label: t('nav.venue') },
+    { to: '/infos', label: t('nav.infos') },
+    { to: '/galerie', label: t('nav.gallery') },
+  ]
 
   // Ferme le menu mobile à chaque navigation (changement de chemin/hash).
   const [prevKey, setPrevKey] = useState(locationKey)
@@ -44,10 +47,10 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation desktop */}
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={t('nav.mainNav')}>
           {navLinks.map((link) => (
             <NavLink
-              key={link.label}
+              key={link.to + link.label}
               to={link.to}
               className={({ isActive }) =>
                 cn(
@@ -59,8 +62,9 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <LanguageSwitcher />
           <Button to="/rsvp" variant="primary" className="px-6 py-2.5">
-            Confirmer
+            {t('nav.rsvp')}
           </Button>
         </nav>
 
@@ -68,7 +72,7 @@ export default function Navbar() {
         <button
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand text-ink lg:hidden"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-label={open ? t('nav.menuClose') : t('nav.menuOpen')}
           aria-expanded={open}
           aria-controls="menu-mobile"
           onClick={() => setOpen((v) => !v)}
@@ -103,10 +107,10 @@ export default function Navbar() {
           id="menu-mobile"
           className="fixed inset-x-0 top-[73px] bottom-0 z-40 flex flex-col bg-ivory px-6 py-10 lg:hidden"
         >
-          <nav className="flex flex-col gap-2" aria-label="Navigation mobile">
+          <nav className="flex flex-col gap-2" aria-label={t('nav.mobileNav')}>
             {navLinks.map((link) => (
               <NavLink
-                key={link.label}
+                key={link.to + link.label}
                 to={link.to}
                 className="rounded-xl px-4 py-3 font-serif text-2xl text-palm no-underline hover:bg-sand-light/60"
               >
@@ -116,8 +120,11 @@ export default function Navbar() {
           </nav>
           <div className="mt-8">
             <Button to="/rsvp" variant="primary" className="w-full">
-              Confirmer ma présence
+              {t('nav.rsvpLong')}
             </Button>
+          </div>
+          <div className="mt-6">
+            <LanguageSwitcher />
           </div>
         </div>
       ) : null}

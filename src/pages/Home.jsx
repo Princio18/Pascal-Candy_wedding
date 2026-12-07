@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { event } from '../content/event.js'
 import { program } from '../content/program.js'
 import { story } from '../content/story.js'
@@ -7,6 +8,7 @@ import { usePageTitle } from '../hooks/usePageTitle.js'
 
 export default function Home() {
   usePageTitle('')
+  const { t } = useTranslation()
 
   const ceremony = event.events.find((e) => e.id === 'ceremony')
 
@@ -28,7 +30,7 @@ export default function Home() {
             <Reveal className="relative z-10 max-w-xl pt-4 lg:pt-10">
               <Badge>
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-meadow" aria-hidden="true" />
-                RSVP ouvert · jusqu’au {event.rsvpDeadlineLabel}
+                {t('home.badge', { date: event.rsvpDeadlineLabel })}
               </Badge>
 
               <h1 className="mt-7 font-serif text-5xl font-medium leading-[0.95] tracking-tight text-palm sm:text-7xl">
@@ -42,9 +44,9 @@ export default function Home() {
               <p className="mt-7 max-w-md text-lg leading-relaxed text-ink/80">{event.intro}</p>
 
               <div className="mt-9 flex flex-wrap gap-4">
-                <Button to="/rsvp">Confirmer ma présence</Button>
+                <Button to="/rsvp">{t('nav.rsvpLong')}</Button>
                 <Button href="#decouvrir" variant="secondary">
-                  Découvrir le site
+                  {t('home.discover')}
                 </Button>
               </div>
             </Reveal>
@@ -54,7 +56,7 @@ export default function Home() {
               <Reveal delay={0.1} className="relative z-10 mb-6 lg:ml-auto lg:max-w-md">
                 <div className="rounded-2xl border border-sand/60 bg-white/55 p-6 backdrop-blur-sm sm:p-8">
                   <p className="text-xs font-medium tracking-[0.22em] text-stone uppercase">
-                    Compte à rebours
+                    {t('home.countdown')}
                   </p>
                   <div className="mt-5">
                     <Countdown />
@@ -62,7 +64,7 @@ export default function Home() {
 
                   <div className="mt-7 grid gap-4 border-t border-sand/50 pt-6 text-sm sm:grid-cols-2">
                     <div>
-                      <p className="text-stone">Cérémonie</p>
+                      <p className="text-stone">{t('home.ceremony')}</p>
                       <p className="mt-1 font-medium text-ink">
                         {ceremony?.dateLabel}
                         <br />
@@ -70,7 +72,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-stone">Lieu</p>
+                      <p className="text-stone">{t('home.venue')}</p>
                       <p className="mt-1 font-medium text-ink">
                         <a
                           href={event.venue.mapUrl}
@@ -123,14 +125,14 @@ export default function Home() {
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <Reveal>
               <SectionTitle
-                eyebrow="Notre histoire"
+                eyebrow={t('home.storyEyebrow')}
                 title={story.title}
                 subtitle={story.intro}
                 align="left"
               />
               <div className="mt-8">
                 <Button to="/notre-histoire" variant="secondary">
-                  Lire notre histoire
+                  {t('home.readStory')}
                 </Button>
               </div>
             </Reveal>
@@ -157,8 +159,8 @@ export default function Home() {
         <Container>
           <Reveal>
             <SectionTitle
-              eyebrow="Le programme"
-              title="Trois moments à partager"
+              eyebrow={t('home.programEyebrow')}
+              title={t('home.programTitle')}
               subtitle={program.intro}
             />
           </Reveal>
@@ -181,7 +183,7 @@ export default function Home() {
 
           <Reveal className="mt-10 text-center">
             <Button to="/programme" variant="secondary">
-              Voir le programme complet
+              {t('home.seeProgram')}
             </Button>
           </Reveal>
         </Container>
@@ -193,9 +195,9 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <Reveal>
               <SectionTitle
-                eyebrow="Le lieu"
+                eyebrow={t('home.venueEyebrow')}
                 title={event.venue.name}
-                subtitle="Un cadre chaleureux pour célébrer notre union, entourés de ceux que nous aimons. (texte provisoire)"
+                subtitle={t('home.venueText')}
                 align="left"
               />
               <p className="mt-6 text-base text-ink/80">
@@ -205,10 +207,10 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button href={event.venue.mapUrl} target="_blank" rel="noreferrer" variant="secondary">
-                  Voir sur la carte
+                  {t('home.seeMap')}
                 </Button>
                 <Button to="/programme#lieu" variant="ghost">
-                  Détails & accès
+                  {t('home.venueDetails')}
                 </Button>
               </div>
             </Reveal>
@@ -237,16 +239,15 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <p className="font-script text-4xl text-palm">{event.couple.monogram}</p>
               <h2 className="mt-4 font-serif text-3xl text-palm sm:text-4xl">
-                Nous avons hâte de vous retrouver
+                {t('home.ctaTitle')}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-ink/80">
-                Merci de confirmer votre présence avant le {event.rsvpDeadlineLabel}. Vous pourrez
-                ensuite télécharger votre invitation personnalisée.
+                {t('home.ctaText', { date: event.rsvpDeadlineLabel })}
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <Button to="/rsvp">Confirmer ma présence</Button>
+                <Button to="/rsvp">{t('nav.rsvpLong')}</Button>
                 <Button to="/invitation" variant="secondary">
-                  Télécharger mon invitation
+                  {t('home.downloadInvitation')}
                 </Button>
               </div>
             </div>

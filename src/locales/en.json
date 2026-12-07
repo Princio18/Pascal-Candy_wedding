@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "home": "The couple",
+    "story": "Our story",
+    "program": "Program",
+    "venue": "The venue",
+    "infos": "Info",
+    "gallery": "Gallery",
+    "rsvp": "RSVP",
+    "rsvpLong": "Confirm attendance",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "footerNav": "Footer navigation",
+    "skip": "Skip to content"
+  },
+  "home": {
+    "badge": "RSVP open · until {{date}}",
+    "discover": "Discover the site",
+    "countdown": "Countdown",
+    "countdownOver": "The big day has arrived.",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "ceremony": "Ceremony",
+    "venue": "Venue",
+    "storyEyebrow": "Our story",
+    "readStory": "Read our story",
+    "programEyebrow": "The program",
+    "programTitle": "Three moments to share",
+    "seeProgram": "See the full program",
+    "venueEyebrow": "The venue",
+    "venueText": "A warm setting to celebrate our union, surrounded by those we love. (placeholder text)",
+    "seeMap": "View on map",
+    "venueDetails": "Details & directions",
+    "ctaTitle": "We can't wait to see you",
+    "ctaText": "Please confirm your attendance before {{date}}. You will then be able to download your personalized invitation.",
+    "downloadInvitation": "Download my invitation"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Personal data: the information you provide (RSVP) is used solely to organize the wedding and is not shared."
+  },
+  "language": {
+    "label": "Language",
+    "fr": "FR",
+    "en": "EN"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "home": "Les mariés",
+    "story": "Notre histoire",
+    "program": "Programme",
+    "venue": "Le lieu",
+    "infos": "Infos",
+    "gallery": "Galerie",
+    "rsvp": "Confirmer",
+    "rsvpLong": "Confirmer ma présence",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "footerNav": "Navigation pied de page",
+    "skip": "Aller au contenu"
+  },
+  "home": {
+    "badge": "RSVP ouvert · jusqu’au {{date}}",
+    "discover": "Découvrir le site",
+    "countdown": "Compte à rebours",
+    "countdownOver": "Le grand jour est arrivé.",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "ceremony": "Cérémonie",
+    "venue": "Lieu",
+    "storyEyebrow": "Notre histoire",
+    "readStory": "Lire notre histoire",
+    "programEyebrow": "Le programme",
+    "programTitle": "Trois moments à partager",
+    "seeProgram": "Voir le programme complet",
+    "venueEyebrow": "Le lieu",
+    "venueText": "Un cadre chaleureux pour célébrer notre union, entourés de ceux que nous aimons. (texte provisoire)",
+    "seeMap": "Voir sur la carte",
+    "venueDetails": "Détails & accès",
+    "ctaTitle": "Nous avons hâte de vous retrouver",
+    "ctaText": "Merci de confirmer votre présence avant le {{date}}. Vous pourrez ensuite télécharger votre invitation personnalisée.",
+    "downloadInvitation": "Télécharger mon invitation"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "rights": "Tous droits réservés.",
+    "privacy": "Données personnelles : les informations saisies (RSVP) servent uniquement à l’organisation du mariage et ne sont pas partagées."
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "FR",
+    "en": "EN"
+  }
+}
