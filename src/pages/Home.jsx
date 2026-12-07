@@ -99,6 +99,9 @@ export default function Home() {
                   <img
                     src="/images/hero.jpg"
                     alt="Pascal et Candy, les futurs mariés"
+                    width={735}
+                    height={428}
+                    fetchPriority="high"
                     className="relative z-[1] mx-auto block h-[320px] w-full max-w-2xl object-cover object-center sm:h-[420px] lg:h-[500px]"
                     style={{
                       WebkitMaskImage:

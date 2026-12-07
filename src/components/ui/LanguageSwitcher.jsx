@@ -13,6 +13,7 @@ export default function LanguageSwitcher({ className }) {
           key={lng}
           type="button"
           onClick={() => i18n.changeLanguage(lng)}
+          lang={lng}
           className={cn(
             'rounded-full px-2.5 py-1 tracking-wide transition-colors',
             current === lng
