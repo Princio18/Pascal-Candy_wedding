@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/*
+  Thème du site (mode clair uniquement).
+  Les tokens sont exposés à Tailwind v4 via @theme : on obtient des classes
+  comme bg-ivory, text-ink, text-palm, border-sand, font-serif, etc.
+*/
+@theme {
+  --color-ivory: #faf7f2;
+  --color-sand-light: #efe6d8;
+  --color-sand: #d9c4a3;
+  --color-palm: #2e5b3c;
+  --color-meadow: #8ab63f; /* décoratif uniquement, jamais pour du texte */
+  --color-ink: #1b2a24;
+  --color-stone: #8e8e87;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background-color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-palm);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  a {
+    color: var(--color-palm);
+    text-underline-offset: 3px;
+  }
+
+  /* Focus clavier visible (accessibilité) */
+  :focus-visible {
+    outline: 2px solid var(--color-palm);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-sand-light);
+    color: var(--color-ink);
+  }
+}
+
+/* Respecte le réglage système "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
