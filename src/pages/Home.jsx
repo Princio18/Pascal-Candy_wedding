@@ -16,7 +16,7 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-ivory">
-        {/* Mot décoratif en arrière-plan */}
+        {/* Mot d?coratif en arri?re-plan */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-16 select-none text-center font-serif text-[5.5rem] leading-none tracking-tight text-sand/35 sm:top-10 sm:text-[9rem] lg:text-[13rem]"
@@ -53,7 +53,34 @@ export default function Home() {
 
             {/* Colonne infos + photo */}
             <div className="relative">
-              <Reveal delay={0.1} className="relative z-10 mb-6 lg:ml-auto lg:max-w-md">
+              {/* Photo du couple */}
+              <Reveal delay={0.1} className="relative mx-auto -mb-2 max-w-3xl lg:max-w-none">
+                <div className="relative">
+                  {/* halo doux derri?re la photo */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-[10%] bottom-0 top-[10%] rounded-full bg-sand-light/80 blur-2xl"
+                  />
+                  <img
+                    src="/images/hero.jpg"
+                    alt="Pascal et Candy, les futurs mari?s"
+                    width={735}
+                    height={428}
+                    fetchPriority="high"
+                    className="relative z-[1] mx-auto block h-[320px] w-full max-w-2xl object-cover object-center sm:h-[420px] lg:h-[500px]"
+                    style={{
+                      WebkitMaskImage:
+                        'linear-gradient(to bottom, transparent 0%, black 12%, black 78%, transparent 100%)',
+                      maskImage:
+                        'linear-gradient(to bottom, transparent 0%, black 12%, black 78%, transparent 100%)',
+                    }}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.15} className="relative z-10 mx-auto mt-[30px] mb-6 max-w-md">
                 <div className="rounded-2xl border border-sand/60 bg-white/55 p-6 backdrop-blur-sm sm:p-8">
                   <p className="text-xs font-medium tracking-[0.22em] text-stone uppercase">
                     {t('home.countdown')}
@@ -87,42 +114,15 @@ export default function Home() {
                   </div>
                 </div>
               </Reveal>
-
-              {/* Photo du couple */}
-              <Reveal delay={0.15} className="relative mx-auto -mb-2 max-w-3xl lg:max-w-none">
-                <div className="relative">
-                  {/* halo doux derrière la photo */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-[10%] bottom-0 top-[10%] rounded-full bg-sand-light/80 blur-2xl"
-                  />
-                  <img
-                    src="/images/hero.jpg"
-                    alt="Pascal et Candy, les futurs mariés"
-                    width={735}
-                    height={428}
-                    fetchPriority="high"
-                    className="relative z-[1] mx-auto block h-[320px] w-full max-w-2xl object-cover object-center sm:h-[420px] lg:h-[500px]"
-                    style={{
-                      WebkitMaskImage:
-                        'linear-gradient(to bottom, transparent 0%, black 12%, black 78%, transparent 100%)',
-                      maskImage:
-                        'linear-gradient(to bottom, transparent 0%, black 12%, black 78%, transparent 100%)',
-                    }}
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-              </Reveal>
             </div>
           </div>
         </Container>
 
-        {/* ligne décorative basse */}
+        {/* ligne d?corative basse */}
         <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-sand to-transparent" />
       </section>
 
-      {/* APERÇU HISTOIRE */}
+      {/* APER?U HISTOIRE */}
       <section id="decouvrir" className="bg-sand-light/40 py-16 sm:py-24">
         <Container>
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -157,28 +157,25 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* PROGRAMME EN 3 JALONS */}
+      {/* APER?U PROGRAMME */}
       <section className="bg-ivory py-16 sm:py-24">
         <Container>
           <Reveal>
             <SectionTitle
               eyebrow={t('home.programEyebrow')}
               title={t('home.programTitle')}
-              subtitle={program.intro}
+              subtitle={t('home.programSubtitle')}
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {event.events.map((item, index) => (
-              <Reveal key={item.id} delay={index * 0.05}>
-                <Card className="h-full bg-white/50">
-                  <p className="font-script text-3xl text-sand">{String(index + 1).padStart(2, '0')}</p>
-                  <p className="mt-4 text-xs font-medium tracking-[0.2em] text-stone uppercase">
-                    {item.dateLabel}
-                  </p>
-                  <h3 className="mt-3 font-serif text-2xl text-palm">{item.label}</h3>
-                  <p className="mt-2 text-sm font-medium text-ink">{item.timeLabel}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/80">{item.description}</p>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {program.slice(0, 3).map((step, index) => (
+              <Reveal key={step.id} delay={index * 0.06}>
+                <Card className="h-full">
+                  <p className="font-serif text-3xl text-sand">{step.time}</p>
+                  <h3 className="mt-4 font-serif text-2xl text-palm">{step.title}</h3>
+                  <p className="mt-1 text-sm font-medium text-stone">{step.place}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-ink/80">{step.description}</p>
                 </Card>
               </Reveal>
             ))}
@@ -186,73 +183,68 @@ export default function Home() {
 
           <Reveal className="mt-10 text-center">
             <Button to="/programme" variant="secondary">
-              {t('home.seeProgram')}
+              {t('home.viewProgram')}
             </Button>
           </Reveal>
         </Container>
       </section>
 
-      {/* LIEU */}
-      <section className="bg-sand-light/40 py-16 sm:py-24">
+      {/* LIEU + CARTE */}
+      <section className="border-y border-sand/50 bg-cream py-16 sm:py-24">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <SectionTitle
                 eyebrow={t('home.venueEyebrow')}
                 title={event.venue.name}
-                subtitle={t('home.venueText')}
+                subtitle={t('home.venueSubtitle', {
+                  time: ceremony?.timeLabel?.toLowerCase(),
+                  name: event.venue.name,
+                  address: event.venue.address,
+                  city: event.venue.city,
+                })}
                 align="left"
               />
-              <p className="mt-6 text-base text-ink/80">
-                {event.venue.address}
-                <br />
-                {event.venue.city}
-              </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button href={event.venue.mapUrl} target="_blank" rel="noreferrer" variant="secondary">
-                  {t('home.seeMap')}
+                <Button href={event.venue.mapUrl} variant="secondary">
+                  {t('home.openMap')}
                 </Button>
-                <Button to="/programme#lieu" variant="ghost">
-                  {t('home.venueDetails')}
+                <Button to="/infos" variant="ghost">
+                  {t('home.practicalInfo')}
                 </Button>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="overflow-hidden rounded-2xl border border-sand/60 bg-white/50">
-                <div className="aspect-[4/3]">
-                  <iframe
-                    title={`Carte - ${event.venue.name}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(event.venue.name)}&output=embed`}
-                    className="h-full w-full"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
+              <div className="overflow-hidden rounded-2xl border border-sand/70 bg-ivory shadow-soft">
+                <iframe
+                  title={t('home.venueMap')}
+                  src={event.venue.mapEmbedUrl}
+                  className="h-80 w-full sm:h-[420px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* APPEL À L'ACTION */}
-      <section className="bg-ivory py-16 sm:py-24">
-        <Container>
+      {/* BANDEAU RSVP */}
+      <section className="bg-palm py-16 text-ivory sm:py-20">
+        <Container className="text-center">
           <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="font-script text-4xl text-palm">{event.couple.monogram}</p>
-              <h2 className="mt-4 font-serif text-3xl text-palm sm:text-4xl">
-                {t('home.ctaTitle')}
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-ink/80">
-                {t('home.ctaText', { date: event.rsvpDeadlineLabel })}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <Button to="/rsvp">{t('nav.rsvpLong')}</Button>
-                <Button to="/invitation" variant="secondary">
-                  {t('home.downloadInvitation')}
-                </Button>
-              </div>
+            <p className="font-script text-4xl text-sand-light sm:text-5xl">{t('home.rsvpEyebrow')}</p>
+            <h2 className="mt-4 font-serif text-4xl tracking-tight sm:text-5xl">
+              {t('home.rsvpTitle')}
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ivory/80">
+              {t('home.rsvpSubtitle', { date: event.rsvpDeadlineLabel })}
+            </p>
+            <div className="mt-9">
+              <Button to="/rsvp" className="!bg-sand !text-palm hover:!bg-ivory hover:!text-palm">
+                {t('nav.rsvpLong')}
+              </Button>
             </div>
           </Reveal>
         </Container>
